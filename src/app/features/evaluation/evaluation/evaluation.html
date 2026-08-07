@@ -1,0 +1,82 @@
+<div class="conteneur-page">
+  <header class="entete-page">
+    <a routerLink="/dashboard" class="lien-retour">← Retour au tableau de bord</a>
+    <h1>Evaluation des projets</h1>
+  </header>
+
+  @if (messageErreur()) {
+    <p class="erreur">{{ messageErreur() }}</p>
+  }
+  @if (messageSucces()) {
+    <p class="succes">{{ messageSucces() }}</p>
+  }
+
+  <section class="section-notation">
+    <h2>Noter un projet</h2>
+
+    @if (projetsResource.isLoading()) {
+      <p>Chargement des projets...</p>
+    } @else {
+      <form (ngSubmit)="noterProjet()" #formulaire="ngForm" class="formulaire-notation">
+        <div class="champ">
+          <label for="projet">Projet a noter</label>
+          <select id="projet" name="idProjet" [(ngModel)]="nouvelleNote.idProjet" required>
+            <option [value]="0" disabled>-- Choisir un projet --</option>
+            @for (projet of projetsResource.value(); track projet.id) {
+              <option [value]="projet.id">{{ projet.titre }} ({{ projet.nomEquipe }})</option>
+            }
+          </select>
+        </div>
+
+        <div class="champ">
+          <label for="note">Note (sur 20)</label>
+          <input
+            type="number"
+            id="note"
+            name="note"
+            [(ngModel)]="nouvelleNote.note"
+            min="0"
+            max="20"
+            required
+          />
+        </div>
+
+        <div class="champ">
+          <label for="commentaire">Commentaire (optionnel)</label>
+          <textarea
+            id="commentaire"
+            name="commentaire"
+            rows="3"
+            [(ngModel)]="nouvelleNote.commentaire"
+          ></textarea>
+        </div>
+
+        <button type="submit" [disabled]="formulaire.invalid || enCours()">
+          @if (enCours()) {
+            Enregistrement...
+          } @else {
+            Enregistrer la note
+          }
+        </button>
+      </form>
+    }
+  </section>
+
+  <section class="section-liste">
+    <h2>Projets disponibles</h2>
+
+    @if (!projetsResource.isLoading()) {
+      <div class="grille-projets">
+        @for (projet of projetsResource.value(); track projet.id) {
+          <div class="carte-projet">
+            <h3>{{ projet.titre }}</h3>
+            <p class="equipe-projet">Equipe {{ projet.nomEquipe }}</p>
+            <p class="description-projet">{{ projet.description }}</p>
+          </div>
+        } @empty {
+          <p>Aucun projet a evaluer pour le moment.</p>
+        }
+      </div>
+    }
+  </section>
+</div>

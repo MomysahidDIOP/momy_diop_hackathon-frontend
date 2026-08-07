@@ -1,0 +1,66 @@
+<div class="conteneur-page">
+  <header class="entete-page">
+    <a routerLink="/dashboard" class="lien-retour">← Retour au tableau de bord</a>
+    <h1>Equipes</h1>
+  </header>
+
+  @if (messageErreur()) {
+    <p class="erreur">{{ messageErreur() }}</p>
+  }
+
+  <section class="section-creation">
+    <h2>Creer une nouvelle equipe</h2>
+    <form (ngSubmit)="creerEquipe()" #formulaire="ngForm" class="formulaire-inline">
+      <input
+        type="text"
+        name="nom"
+        placeholder="Nom de l'equipe"
+        [(ngModel)]="nouvelleEquipe.nom"
+        required
+        minlength="3"
+      />
+      <button type="submit" [disabled]="formulaire.invalid || enCours()">
+        @if (enCours()) {
+          Creation...
+        } @else {
+          Creer
+        }
+      </button>
+    </form>
+  </section>
+
+  <section class="section-liste">
+    <h2>Toutes les equipes</h2>
+
+    @if (equipesResource.isLoading()) {
+      <p>Chargement des equipes...</p>
+    } @else if (equipesResource.error()) {
+      <p class="erreur">Erreur lors du chargement des equipes</p>
+    } @else {
+      <div class="grille-equipes">
+        @for (equipe of equipesResource.value(); track equipe.id) {
+          <div class="carte-equipe">
+            <h3>{{ equipe.nom }}</h3>
+            <p class="createur">Creee par {{ equipe.creePar }}</p>
+
+            <ul class="liste-membres">
+              @for (membre of equipe.membres; track membre.id) {
+                <li>{{ membre.pseudo }}</li>
+              } @empty {
+                <li>Aucun membre</li>
+              }
+            </ul>
+
+            @if (faitPartieDeLequipe(equipe)) {
+              <button class="bouton-quitter" (click)="quitterEquipe()">Quitter cette equipe</button>
+            } @else {
+              <button class="bouton-rejoindre" (click)="rejoindreEquipe(equipe.id)">Rejoindre</button>
+            }
+          </div>
+        } @empty {
+          <p>Aucune equipe pour le moment. Creez-en une !</p>
+        }
+      </div>
+    }
+  </section>
+</div>

@@ -1,0 +1,35 @@
+<div class="conteneur-dashboard">
+  <header class="entete">
+    <h1>Tableau de bord</h1>
+    <div class="infos-utilisateur">
+      @if (authService.utilisateurConnecte(); as utilisateur) {
+        <span>{{ utilisateur.pseudo }} ({{ utilisateur.role }})</span>
+      }
+      <button (click)="seDeconnecter()" routerLink="/login">Deconnexion</button>
+    </div>
+  </header>
+
+  <nav class="menu-navigation">
+    <a routerLink="/teams" class="carte-menu">
+      <h3>Equipes</h3>
+      <p>Creer ou rejoindre une equipe</p>
+    </a>
+
+    <a routerLink="/projects" class="carte-menu">
+      <h3>Projets</h3>
+      <p>Soumettre et consulter les projets</p>
+    </a>
+
+    @if (authService.utilisateurConnecte()?.role === 'ROLE_JURY') {
+      <a routerLink="/evaluation" class="carte-menu">
+        <h3>Evaluation</h3>
+        <p>Noter les projets soumis</p>
+      </a>
+    }
+
+    <a routerLink="/leaderboard" class="carte-menu">
+      <h3>Classement</h3>
+      <p>Voir le classement des equipes</p>
+    </a>
+  </nav>
+</div>

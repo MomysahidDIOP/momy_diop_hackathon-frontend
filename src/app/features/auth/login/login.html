@@ -1,0 +1,45 @@
+<div class="conteneur-auth">
+  <h2>Connexion</h2>
+
+  <form (ngSubmit)="seConnecter()" #formulaire="ngForm">
+    <div class="champ">
+      <label for="pseudo">Pseudo</label>
+      <input
+        type="text"
+        id="pseudo"
+        name="pseudo"
+        [(ngModel)]="identifiants.pseudo"
+        required
+        minlength="3"
+      />
+    </div>
+
+    <div class="champ">
+      <label for="motDePasse">Mot de passe</label>
+      <input
+        type="password"
+        id="motDePasse"
+        name="motDePasse"
+        [(ngModel)]="identifiants.motDePasse"
+        required
+        minlength="6"
+      />
+    </div>
+
+    @if (messageErreur()) {
+      <p class="erreur">{{ messageErreur() }}</p>
+    }
+
+    <button type="submit" [disabled]="formulaire.invalid || enCours()">
+      @if (enCours()) {
+        Connexion...
+      } @else {
+        Se connecter
+      }
+    </button>
+  </form>
+
+  <p class="lien-secondaire">
+    Pas encore de compte ? <a routerLink="/register">S'inscrire</a>
+  </p>
+</div>

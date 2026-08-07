@@ -1,0 +1,41 @@
+<div class="conteneur-page">
+  <header class="entete-page">
+    <a routerLink="/dashboard" class="lien-retour">← Retour au tableau de bord</a>
+    <h1>Classement</h1>
+  </header>
+
+  @if (classementResource.isLoading()) {
+    <p>Chargement du classement...</p>
+  } @else if (classementResource.error()) {
+    <p class="erreur">Erreur lors du chargement du classement</p>
+  } @else {
+    <div class="tableau-classement">
+      @for (entree of classementResource.value(); track entree.idEquipe) {
+        <div class="ligne-classement" [class.premiere-place]="entree.rang === 1">
+          <div class="rang">
+            @if (entree.rang === 1) {
+              1
+            } @else if (entree.rang === 2) {
+              2
+            } @else if (entree.rang === 3) {
+              3
+            } @else {
+              #{{ entree.rang }}
+            }
+          </div>
+
+          <div class="infos-equipe">
+            <h3>{{ entree.nomEquipe }}</h3>
+            <p>{{ entree.titreProjet }}</p>
+          </div>
+
+          <div class="moyenne">
+            {{ entree.moyenne }} / 20
+          </div>
+        </div>
+      } @empty {
+        <p>Aucune equipe classee pour le moment.</p>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,97 @@
+<div class="conteneur-page">
+  <header class="entete-page">
+    <a routerLink="/dashboard" class="lien-retour">← Retour au tableau de bord</a>
+    <h1>Projets</h1>
+  </header>
+
+  @if (messageErreur()) {
+    <p class="erreur">{{ messageErreur() }}</p>
+  }
+  @if (messageSucces()) {
+    <p class="succes">{{ messageSucces() }}</p>
+  }
+
+  <section class="section-creation">
+    <h2>{{ idEnModification() ? 'Modifier le projet' : 'Soumettre un projet' }}</h2>
+
+    <form (ngSubmit)="idEnModification() ? enregistrerModification() : soumettreProjet()" #formulaire="ngForm" class="formulaire-projet">
+      <div class="champ">
+        <label for="titre">Titre</label>
+        <input
+          type="text"
+          id="titre"
+          name="titre"
+          [(ngModel)]="nouveauProjet.titre"
+          required
+          minlength="3"
+        />
+      </div>
+
+      <div class="champ">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          rows="4"
+          [(ngModel)]="nouveauProjet.description"
+          required
+        ></textarea>
+      </div>
+
+      <div class="champ">
+        <label for="lienGithub">Lien GitHub (optionnel)</label>
+        <input
+          type="url"
+          id="lienGithub"
+          name="lienGithub"
+          [(ngModel)]="nouveauProjet.lienGithub"
+          placeholder="https://github.com/..."
+        />
+      </div>
+
+      <div class="boutons-formulaire">
+        <button type="submit" [disabled]="formulaire.invalid || enCours()">
+          @if (enCours()) {
+            En cours...
+          } @else if (idEnModification()) {
+            Enregistrer les modifications
+          } @else {
+            Soumettre
+          }
+        </button>
+
+        @if (idEnModification()) {
+          <button type="button" class="bouton-annuler" (click)="annulerModification()">Annuler</button>
+        }
+      </div>
+    </form>
+  </section>
+
+  <section class="section-liste">
+    <h2>Tous les projets</h2>
+
+    @if (projetsResource.isLoading()) {
+      <p>Chargement des projets...</p>
+    } @else if (projetsResource.error()) {
+      <p class="erreur">Erreur lors du chargement des projets</p>
+    } @else {
+      <div class="grille-projets">
+        @for (projet of projetsResource.value(); track projet.id) {
+          <div class="carte-projet">
+            <h3>{{ projet.titre }}</h3>
+            <p class="equipe-projet">Par l'equipe {{ projet.nomEquipe }}</p>
+            <p class="description-projet">{{ projet.description }}</p>
+
+            @if (projet.lienGithub) {
+              <a [href]="projet.lienGithub" target="_blank" class="lien-github">Voir sur GitHub</a>
+            }
+
+            <button class="bouton-modifier" (click)="activerModification(projet)">Modifier</button>
+          </div>
+        } @empty {
+          <p>Aucun projet soumis pour le moment.</p>
+        }
+      </div>
+    }
+  </section>
+</div>

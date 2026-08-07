@@ -1,0 +1,147 @@
+.conteneur-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.entete-page {
+  margin-bottom: 32px;
+}
+
+.lien-retour {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #1E3A5F;
+  text-decoration: none;
+}
+
+.entete-page h1 {
+  color: #1E3A5F;
+}
+
+.erreur {
+  color: #c0392b;
+  background: #fdecea;
+  padding: 10px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.succes {
+  color: #27ae60;
+  background: #eafaf1;
+  padding: 10px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.section-creation {
+  margin-bottom: 40px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+.section-creation h2 {
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.formulaire-projet .champ {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.formulaire-projet label {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #333;
+}
+
+.formulaire-projet input,
+.formulaire-projet textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.boutons-formulaire {
+  display: flex;
+  gap: 12px;
+}
+
+.boutons-formulaire button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.boutons-formulaire button[type="submit"] {
+  background-color: #1E3A5F;
+  color: white;
+}
+
+.boutons-formulaire button[type="submit"]:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
+.bouton-annuler {
+  background-color: #eee;
+  color: #333;
+}
+
+.section-liste h2 {
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.grille-projets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.carte-projet {
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+.carte-projet h3 {
+  color: #1E3A5F;
+  margin-bottom: 4px;
+}
+
+.equipe-projet {
+  color: #888;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.description-projet {
+  color: #444;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.lien-github {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #1E3A5F;
+  font-size: 0.9rem;
+}
+
+.bouton-modifier {
+  width: 100%;
+  padding: 8px;
+  background-color: #1E3A5F;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}

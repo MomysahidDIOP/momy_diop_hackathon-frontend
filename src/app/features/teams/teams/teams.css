@@ -1,0 +1,122 @@
+.conteneur-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.entete-page {
+  margin-bottom: 32px;
+}
+
+.lien-retour {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #1E3A5F;
+  text-decoration: none;
+}
+
+.entete-page h1 {
+  color: #1E3A5F;
+}
+
+.erreur {
+  color: #c0392b;
+  background: #fdecea;
+  padding: 10px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.section-creation {
+  margin-bottom: 40px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+.section-creation h2 {
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.formulaire-inline {
+  display: flex;
+  gap: 12px;
+}
+
+.formulaire-inline input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.formulaire-inline button {
+  padding: 10px 20px;
+  background-color: #1E3A5F;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.formulaire-inline button:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
+.section-liste h2 {
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.grille-equipes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.carte-equipe {
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+.carte-equipe h3 {
+  color: #1E3A5F;
+  margin-bottom: 4px;
+}
+
+.createur {
+  color: #888;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.liste-membres {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 16px;
+}
+
+.liste-membres li {
+  padding: 4px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.bouton-rejoindre, .bouton-quitter {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+}
+
+.bouton-rejoindre {
+  background-color: #27ae60;
+}
+
+.bouton-quitter {
+  background-color: #c0392b;
+}

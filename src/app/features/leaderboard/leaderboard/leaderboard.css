@@ -1,0 +1,75 @@
+.conteneur-page {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.entete-page {
+  margin-bottom: 32px;
+}
+
+.lien-retour {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #1E3A5F;
+  text-decoration: none;
+}
+
+.entete-page h1 {
+  color: #1E3A5F;
+}
+
+.erreur {
+  color: #c0392b;
+  background: #fdecea;
+  padding: 10px 16px;
+  border-radius: 6px;
+}
+
+.tableau-classement {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ligne-classement {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 20px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+.ligne-classement.premiere-place {
+  background: linear-gradient(to right, #fff9e6, #ffffff);
+  border-color: #f1c40f;
+}
+
+.rang {
+  font-size: 1.5rem;
+  font-weight: bold;
+  min-width: 50px;
+  text-align: center;
+  color: #1E3A5F;
+}
+
+.infos-equipe {
+  flex: 1;
+}
+
+.infos-equipe h3 {
+  color: #1E3A5F;
+  margin-bottom: 2px;
+}
+
+.infos-equipe p {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.moyenne {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #27ae60;
+}
