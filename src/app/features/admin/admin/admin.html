@@ -1,0 +1,77 @@
+<div class="conteneur-page">
+  <header class="entete-page">
+    <a routerLink="/dashboard" class="lien-retour">← Retour au tableau de bord</a>
+    <h1>Administration</h1>
+  </header>
+
+  @if (messageErreur()) {
+    <p class="erreur">{{ messageErreur() }}</p>
+  }
+  @if (messageSucces()) {
+    <p class="succes">{{ messageSucces() }}</p>
+  }
+
+  <section class="section-publication">
+    <button class="bouton-publier" (click)="publierResultats()">Publier les resultats</button>
+  </section>
+
+  <section class="section-admin">
+    <h2>Utilisateurs</h2>
+    <table class="tableau-admin">
+      <thead>
+      <tr><th>Pseudo</th><th>Role</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (utilisateur of utilisateursResource.value(); track utilisateur.id) {
+          <tr>
+            <td>{{ utilisateur.pseudo }}</td>
+            <td>{{ utilisateur.role }}</td>
+            <td><button class="bouton-supprimer" (click)="supprimerUtilisateur(utilisateur.id)">Supprimer</button></td>
+          </tr>
+        } @empty {
+          <tr><td colspan="3">Aucun utilisateur</td></tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section-admin">
+    <h2>Equipes</h2>
+    <table class="tableau-admin">
+      <thead>
+      <tr><th>Nom</th><th>Creee par</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (equipe of equipesResource.value(); track equipe.id) {
+          <tr>
+            <td>{{ equipe.nom }}</td>
+            <td>{{ equipe.creePar }}</td>
+            <td><button class="bouton-supprimer" (click)="supprimerEquipe(equipe.id)">Supprimer</button></td>
+          </tr>
+        } @empty {
+          <tr><td colspan="3">Aucune equipe</td></tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section-admin">
+    <h2>Projets</h2>
+    <table class="tableau-admin">
+      <thead>
+      <tr><th>Titre</th><th>Equipe</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (projet of projetsResource.value(); track projet.id) {
+          <tr>
+            <td>{{ projet.titre }}</td>
+            <td>{{ projet.nomEquipe }}</td>
+            <td><button class="bouton-supprimer" (click)="supprimerProjet(projet.id)">Supprimer</button></td>
+          </tr>
+        } @empty {
+          <tr><td colspan="3">Aucun projet</td></tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</div>

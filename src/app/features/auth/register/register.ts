@@ -18,7 +18,8 @@ export class Register {
 
   rolesDisponibles: { valeur: Role; libelle: string }[] = [
     { valeur: 'ROLE_PARTICIPANT', libelle: 'Participant' },
-    { valeur: 'ROLE_JURY', libelle: 'Jury' }
+    { valeur: 'ROLE_JURY', libelle: 'Jury' },
+    { valeur: 'ROLE_ADMIN', libelle: 'Administrateur' }
   ];
 
   constructor(private authService: Auth, private router: Router) {}

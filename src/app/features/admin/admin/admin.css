@@ -1,0 +1,85 @@
+.conteneur-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.entete-page {
+  margin-bottom: 24px;
+}
+
+.lien-retour {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #1E3A5F;
+  text-decoration: none;
+}
+
+.entete-page h1 {
+  color: #1E3A5F;
+}
+
+.erreur {
+  color: #c0392b;
+  background: #fdecea;
+  padding: 10px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.succes {
+  color: #27ae60;
+  background: #eafaf1;
+  padding: 10px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.section-publication {
+  margin-bottom: 32px;
+}
+
+.bouton-publier {
+  padding: 12px 24px;
+  background-color: #f39c12;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.section-admin {
+  margin-bottom: 32px;
+}
+
+.section-admin h2 {
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.tableau-admin {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tableau-admin th, .tableau-admin td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.tableau-admin th {
+  color: #888;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.bouton-supprimer {
+  padding: 6px 14px;
+  background-color: #c0392b;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}

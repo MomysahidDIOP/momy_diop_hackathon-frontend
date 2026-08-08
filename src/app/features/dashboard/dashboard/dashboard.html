@@ -10,6 +10,12 @@
   </header>
 
   <nav class="menu-navigation">
+    @if (authService.utilisateurConnecte()?.role === 'ROLE_ADMIN') {
+      <a routerLink="/admin" class="carte-menu">
+        <h3>Administration</h3>
+        <p>Gerer utilisateurs, equipes et projets</p>
+      </a>
+    }
     <a routerLink="/teams" class="carte-menu">
       <h3>Equipes</h3>
       <p>Creer ou rejoindre une equipe</p>

@@ -7,6 +7,7 @@ import { Teams } from './features/teams/teams/teams';
 import { Projects } from './features/projects/projects/projects';
 import { Evaluation } from './features/evaluation/evaluation/evaluation';
 import { Leaderboard } from './features/leaderboard/leaderboard/leaderboard';
+import { Admin } from './features/admin/admin/admin';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -17,6 +18,7 @@ export const routes: Routes = [
   { path: 'projects', component: Projects, canActivate:[authGuard] },
   { path: 'evaluation', component: Evaluation, canActivate:[authGuard] },
   { path: 'leaderboard', component: Leaderboard, canActivate:[authGuard] },
+  { path: 'admin', component: Admin, canActivate:[authGuard] },
 
 
 ];
